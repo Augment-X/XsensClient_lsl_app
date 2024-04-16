@@ -70,8 +70,7 @@ namespace Libfmax
                 client = await server.AcceptTcpClientAsync();
 
                 InfoMessage(new Info($"{ipe.Address}:{ipe.Port}, Connected.", Info.Mode.CriticalEvent));
-                //await Task.Run(async () => await DataReceiverAsync(token), token);
-                await DataReceiverAsync(token);
+                await Task.Run(async () => await DataReceiver(token), token);
             }
         }
 
@@ -85,7 +84,7 @@ namespace Libfmax
             DataReceived?.Invoke(this, receivedData);
         }
 
-        private async Task DataReceiverAsync(CancellationToken token)
+        private async Task DataReceiver(CancellationToken token)
         {
             try
             {

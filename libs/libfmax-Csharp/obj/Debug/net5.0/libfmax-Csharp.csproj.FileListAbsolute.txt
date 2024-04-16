@@ -1,0 +1,30 @@
+C:\Users\ilias\OneDrive - Vrije Universiteit Brussel\Postdoc\Software\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.csproj.AssemblyReference.cache
+C:\Users\ilias\OneDrive - Vrije Universiteit Brussel\Postdoc\Software\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ilias\OneDrive - Vrije Universiteit Brussel\Postdoc\Software\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.AssemblyInfoInputs.cache
+C:\Users\ilias\OneDrive - Vrije Universiteit Brussel\Postdoc\Software\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.AssemblyInfo.cs
+C:\Users\ilias\OneDrive - Vrije Universiteit Brussel\Postdoc\Software\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.csproj.CoreCompileInputs.cache
+C:\Users\ilias\OneDrive - Vrije Universiteit Brussel\Postdoc\Software\AugmentX\Libs\libfmax-Csharp\bin\Debug\net5.0\libfmax-Csharp.deps.json
+C:\Users\ilias\OneDrive - Vrije Universiteit Brussel\Postdoc\Software\AugmentX\Libs\libfmax-Csharp\bin\Debug\net5.0\libfmax-Csharp.dll
+C:\Users\ilias\OneDrive - Vrije Universiteit Brussel\Postdoc\Software\AugmentX\Libs\libfmax-Csharp\bin\Debug\net5.0\libfmax-Csharp.pdb
+C:\Users\ilias\OneDrive - Vrije Universiteit Brussel\Postdoc\Software\AugmentX\Libs\libfmax-Csharp\bin\Debug\net5.0\lsl_csharp.dll
+C:\Users\ilias\OneDrive - Vrije Universiteit Brussel\Postdoc\Software\AugmentX\Libs\libfmax-Csharp\bin\Debug\net5.0\lsl_csharp.pdb
+C:\Users\ilias\OneDrive - Vrije Universiteit Brussel\Postdoc\Software\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.csproj.CopyComplete
+C:\Users\ilias\OneDrive - Vrije Universiteit Brussel\Postdoc\Software\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.dll
+C:\Users\ilias\OneDrive - Vrije Universiteit Brussel\Postdoc\Software\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.pdb
+C:\Users\ilias\OneDrive - Vrije Universiteit Brussel\Postdoc\Software\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\ref\libfmax-Csharp.dll
+C:\Users\ilias\OneDrive - Vrije Universiteit Brussel\Postdoc\Software\AugmentX\Libs\libfmax-Csharp\bin\Debug\net5.0\ref\libfmax-Csharp.dll
+C:\Users\AugmentX\Documents\AugmentX\Libs\libfmax-Csharp\bin\Debug\net5.0\libfmax-Csharp.deps.json
+C:\Users\AugmentX\Documents\AugmentX\Libs\libfmax-Csharp\bin\Debug\net5.0\libfmax-Csharp.dll
+C:\Users\AugmentX\Documents\AugmentX\Libs\libfmax-Csharp\bin\Debug\net5.0\ref\libfmax-Csharp.dll
+C:\Users\AugmentX\Documents\AugmentX\Libs\libfmax-Csharp\bin\Debug\net5.0\libfmax-Csharp.pdb
+C:\Users\AugmentX\Documents\AugmentX\Libs\libfmax-Csharp\bin\Debug\net5.0\lsl_csharp.dll
+C:\Users\AugmentX\Documents\AugmentX\Libs\libfmax-Csharp\bin\Debug\net5.0\lsl_csharp.pdb
+C:\Users\AugmentX\Documents\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.csproj.AssemblyReference.cache
+C:\Users\AugmentX\Documents\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\AugmentX\Documents\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.AssemblyInfoInputs.cache
+C:\Users\AugmentX\Documents\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.AssemblyInfo.cs
+C:\Users\AugmentX\Documents\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.csproj.CoreCompileInputs.cache
+C:\Users\AugmentX\Documents\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.csproj.CopyComplete
+C:\Users\AugmentX\Documents\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.dll
+C:\Users\AugmentX\Documents\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\ref\libfmax-Csharp.dll
+C:\Users\AugmentX\Documents\AugmentX\Libs\libfmax-Csharp\obj\Debug\net5.0\libfmax-Csharp.pdb

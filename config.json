@@ -747,6 +747,518 @@
         "DriftCoeff": 0.001,
         "JitterCoeff": 0.8
       }
+    },
+    {
+      "InletName": "Human_joint_ang",
+      "Name": "Human joint angles",
+      "Type": "hum_joint_ang",
+      "NbChannel": 84,
+      "ChFormat": "Float32",
+      "SRate": 32,
+      "Channels": [
+        {
+          "Label": "L5_S1_lat_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "L5_S1_ax_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "L5_S1_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "L4_L3_lat_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "L4_L3_ax_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "L4_L3_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "L1_T12_lat_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "L1_T12_ax_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "L1_T12_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "T8_T9_lat_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "T9_T8_ax_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "T9_T8_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "T1_C7_lat_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "T1_C7_ax_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "T1_C7_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "C1_head_lat_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "C1_head_ax_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "C1_head_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_T4_shoulder_abd",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_T4_shoulder_int_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_T4_shoulder_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_shoulder_abd",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_shoulder_int_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_shoulder_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_elbow_dev",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_elbow_pron",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_elbow_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_wrist_dev",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_wrist_dev",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_wrist_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_T4_shoulder_abd",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_T4_shoulder_int_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_T4_shoulder_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_shoulder_abd",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_shoulder_int_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_shoulder_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_elbow_dev",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_elbow_pron",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_elbow_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_wrist_dev",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_wrist_dev",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_wrist_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_hip_abd",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_hip_int_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_hip_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_knee_abd",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_knee_int_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_knee_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_ankle_abd",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_ankle_int_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_ankle_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_ball_abd",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_ball_int_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "r_ball_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_hip_abd",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_hip_int_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_hip_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_knee_abd",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_knee_int_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_knee_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_ankle_abd",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_ankle_int_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_ankle_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_ball_abd",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_ball_int_rot",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "l_ball_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "T8_head_lat_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "T8_head_ax_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "T8_head_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "T8_left_u_arm_lat_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "T8_left_u_arm_ax_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "T8_left_u_arm_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "T8_right_u_arm_lat_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "T8_right_u_arm_ax_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "T8_right_u_arm_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "Pelvis_T8_lat_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "Pelvis_T8_ax_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "Pelvis_T8_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "Vert_Pelvis_lat_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "Vert_Pelvis_ax_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "Vert_Pelvis_flex",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "Vert_T8_lat_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "Vert_T8_ax_bend",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "Vert_T8_flex",
+          "Unit": "deg",
+          "Precision": 5
+        }
+      ],
+      "Hardware": {
+        "Manufacturer": "Xsens",
+        "Model": "",
+        "Serial": "",
+        "Config": "",
+        "Location": ""
+      },
+      "Sync": {
+        "TimeSource": "Mod0",
+        "OffsetMean": 0.0,
+        "CanDropSamples": false,
+        "Ipo": "Clocksync",
+        "Opo": "None",
+        "DriftCoeff": 0.001,
+        "JitterCoeff": 0.8
+      }
+    },
+    {
+      "InletName": "Human_ergo_features",
+      "Name": "Human ergo features",
+      "Type": "hum_ergo_feat",
+      "NbChannel": 8,
+      "ChFormat": "Float32",
+      "SRate": 32,
+      "Channels": [
+        {
+          "Label": "position_Pelvis_z",
+          "Unit": "m",
+          "Precision": 5
+        },
+        {
+          "Label": "Pelvis_T8_x",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "Pelvis_T8_y",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "Pelvis_T8_z",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "jLeftShoulder_y",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "jLeftShoulder_z",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "jRightShoulder_y",
+          "Unit": "deg",
+          "Precision": 5
+        },
+        {
+          "Label": "jRightShoulder_z",
+          "Unit": "deg",
+          "Precision": 5
+        }
+      ],
+      "Hardware": {
+        "Manufacturer": "Xsens",
+        "Model": "",
+        "Serial": "",
+        "Config": "",
+        "Location": ""
+      },
+      "Sync": {
+        "TimeSource": "Mod0",
+        "OffsetMean": 0.0,
+        "CanDropSamples": false,
+        "Ipo": "Clocksync",
+        "Opo": "None",
+        "DriftCoeff": 0.001,
+        "JitterCoeff": 0.8
+      }
     }
   ]
 }

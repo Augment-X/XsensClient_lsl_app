@@ -1,0 +1,36 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v5.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v5.0": {
+      "libfmax-Csharp/1.0.0": {
+        "dependencies": {
+          "lsl_csharp": "2.0.0"
+        },
+        "runtime": {
+          "libfmax-Csharp.dll": {}
+        }
+      },
+      "lsl_csharp/2.0.0": {
+        "runtime": {
+          "lsl_csharp.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "libfmax-Csharp/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "lsl_csharp/2.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

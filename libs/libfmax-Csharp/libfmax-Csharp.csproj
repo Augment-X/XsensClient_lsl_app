@@ -1,15 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
-    <RootNamespace>Libfmax</RootNamespace>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
+    <TargetFramework>net5.0</TargetFramework>
+    <RootNamespace>libfmax_Csharp</RootNamespace>
   </PropertyGroup>
-  
-  <PropertyGroup>
-		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>        
-	</PropertyGroup>  
-
+  <ItemGroup>
+    <ProjectReference Include = "..\liblsl-Csharp\liblsl.csproj" />
+  </ItemGroup>
 </Project>

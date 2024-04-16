@@ -85,7 +85,7 @@ namespace Libfmax
 
         public void Start()
         {
-            Task.Run(async () => await DataReceiverAsync(token), token);
+            Task.Run(async () => await DataReceiver(token), token);
         }
 
         protected virtual void InfoMessage(Info info)
@@ -98,7 +98,7 @@ namespace Libfmax
             DataReceived?.Invoke(this, receivedData);
         }
 
-        private async Task DataReceiverAsync(CancellationToken token)
+        private async Task DataReceiver(CancellationToken token)
         {
             try
             {
@@ -191,17 +191,16 @@ namespace Libfmax
             }
         }
 
-        public void SendData(string data, Encoding encoding)
+        public void SendData(string data)
         {
             if (String.IsNullOrEmpty(data)) return;
 
-            byte[] dataBytes = encoding.GetBytes(data);
+            byte[] dataBytes = Encoding.UTF8.GetBytes(data);
             try
             {
                 lock (sendLock)
                 {
                     client.GetStream().Write(dataBytes, 0, dataBytes.Length);
-                    InfoMessage(new Info($"{ipe.Address}:{ipe.Port}, " + $"Sent: {data}", Info.Mode.Event));                    
                 }
             }
             catch (Exception)

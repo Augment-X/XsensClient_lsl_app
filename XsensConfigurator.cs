@@ -77,12 +77,14 @@ namespace XsensClient
 
             //String variables to store Xsens data
             const int nb_segments = 23;
+            const int nb_joints = 28;
             const int bytes_per_seg = 28; //28 = euler, 32 = unity
+            const int bytes_per_joint = 20;
+            const int nb_dataActRecogn = 8;
             String[] data_string;
             byte[,] data_segments = new byte[nb_segments,bytes_per_seg];
-            float[][] final_data = new float[2][];
-            int counter = 0;
-
+            byte[,] data_joints = new byte[nb_joints, bytes_per_joint];
+            float[][] final_data = new float[4][];
             #endregion
 
 
@@ -125,6 +127,8 @@ namespace XsensClient
             {
                 final_data[0] = new float[nb_segments * 3];
                 final_data[1] = new float[nb_segments * 3];
+                final_data[2] = new float[nb_joints * 3];
+                final_data[3] = new float[nb_dataActRecogn];
             }
 
             private bool create_final_data(byte[] data)
@@ -138,16 +142,46 @@ namespace XsensClient
 
                         for (int s = 0; s < nb_segments; s++)
                         {
-                            final_data[0][3*s] = 1/100.0f * BitConverter.ToSingle(new byte[] { data_segments[s, 7], data_segments[s, 6], data_segments[s, 5], data_segments[s, 4] }, 0); // transX
-                            final_data[0][3*s+1] = 1 / 100f * BitConverter.ToSingle(new byte[] { data_segments[s, 11], data_segments[s, 10], data_segments[s, 9], data_segments[s, 8] }, 0); // transY
-                            final_data[0][3*s+2] = 1 / 100f * BitConverter.ToSingle(new byte[] { data_segments[s, 15], data_segments[s, 14], data_segments[s, 13], data_segments[s, 12] }, 0); // transZ
-                            final_data[1][3*s] = BitConverter.ToSingle(new byte[] { data_segments[s, 19], data_segments[s, 18], data_segments[s, 17], data_segments[s, 16] }, 0); // rotX
-                            final_data[1][3*s+1] = BitConverter.ToSingle(new byte[] { data_segments[s, 23], data_segments[s, 22], data_segments[s, 21], data_segments[s, 20] }, 0); // rotY
-                            final_data[1][3*s+2] = BitConverter.ToSingle(new byte[] { data_segments[s, 27], data_segments[s, 26], data_segments[s, 25], data_segments[s, 24] }, 0); // rotZ
+                            final_data[0][3 * s] = 1 / 100f * BitConverter.ToSingle(new byte[] { data_segments[s, 15], data_segments[s, 14], data_segments[s, 13], data_segments[s, 12] }, 0); // transX
+                            final_data[0][3 * s + 1] = 1 / 100.0f * BitConverter.ToSingle(new byte[] { data_segments[s, 7], data_segments[s, 6], data_segments[s, 5], data_segments[s, 4] }, 0); // transY
+                            final_data[0][3 * s + 2] = 1 / 100f * BitConverter.ToSingle(new byte[] { data_segments[s, 11], data_segments[s, 10], data_segments[s, 9], data_segments[s, 8] }, 0);// transZ
+                            final_data[1][3 * s] = BitConverter.ToSingle(new byte[] { data_segments[s, 19], data_segments[s, 18], data_segments[s, 17], data_segments[s, 16] }, 0); // * (180 / 3.1415f); // rotX
+                            final_data[1][3 * s + 1] = BitConverter.ToSingle(new byte[] { data_segments[s, 23], data_segments[s, 22], data_segments[s, 21], data_segments[s, 20] }, 0); //* (180 / 3.1415f); // rotY
+                            final_data[1][3 * s + 2] = BitConverter.ToSingle(new byte[] { data_segments[s, 27], data_segments[s, 26], data_segments[s, 25], data_segments[s, 24] }, 0); //* (180 / 3.1415f); // rotZ
+
                             //System.Diagnostics.Debug.WriteLine(final_data[0][0]);
                         }
                     }
 
+                    final_data[3][0] = final_data[0][2]; // Pelvis z.1
+
+                    return true;
+                }
+
+                if (data[4] == '2' && data[5] == '0') // '5' = 'unity' protocol, '2' = normal 'pos/quaternion' protocol, '1' = 'euler" protocol, '20' = 14 = Joint angle protocol
+                {
+                    for (int i = 0; i < nb_joints; i++)
+                    {
+                        for (int j = 0; j < bytes_per_joint; j++) // 20 bytes per joint
+                            data_joints[i, j] = data[24 + (i * bytes_per_joint) + j];
+
+                        for (int s = 0; s < nb_joints; s++)
+                        {
+                            final_data[2][3 * s] = BitConverter.ToSingle(new byte[] { data_joints[s, 11], data_joints[s, 10], data_joints[s, 9], data_joints[s, 8] }, 0);// * (180 / 3.1415f); // rotX
+                            final_data[2][3 * s + 1] = BitConverter.ToSingle(new byte[] { data_joints[s, 15], data_joints[s, 14], data_joints[s, 13], data_joints[s, 12] }, 0); //* (180 / 3.1415f); // rotY
+                            final_data[2][3 * s + 2] = BitConverter.ToSingle(new byte[] { data_joints[s, 19], data_joints[s, 18], data_joints[s, 17], data_joints[s, 16] }, 0); //* (180 / 3.1415f); // rotZ
+                        }
+                    }
+
+                    final_data[3][1] = final_data[2][3 * 25 + 1]; // Pelvis T8 x
+                    final_data[3][2] = final_data[2][3 * 25 + 2]; // Pelvis T8 y
+                    final_data[3][3] = final_data[2][3 * 25]; // Pelvis T8 z
+                    final_data[3][4] = final_data[2][3 * 11 + 2]; // Left shoulder y
+                    final_data[3][5] = final_data[2][3 * 11]; // Left shoulder z
+                    final_data[3][6] = final_data[2][3 * 7 + 2]; // Right shoulder y
+                    final_data[3][7] = final_data[2][3 * 7]; // Right shoulder z
+
+                    //System.Diagnostics.Debug.WriteLine(final_data[2][1]);
 
                     return true;
                 }
@@ -173,7 +207,7 @@ namespace XsensClient
                     
                     create_final_data(data);
 
-                    string[] strInletNames = { "Human_pos", "Human_rot"};
+                    string[] strInletNames = { "Human_pos", "Human_rot", "Human_joint_ang", "Human_ergo_features" };
 
                     foreach (var streamer in Streamers)
                     {
@@ -197,17 +231,18 @@ namespace XsensClient
                         //System.Diagnostics.Debug.WriteLine(Array.FindIndex(strInletNames, x => x == streamer.InletName));
 
                         float[] newSample;
-                            if (index == 0)
-                                newSample = final_data[0];
 
-                            else
-                                newSample = final_data[1];
+                        if (index == 0)
+                            newSample = final_data[0];
+                        else if(index == 1)
+                            newSample = final_data[1];
+                        else if(index == 2)
+                            newSample = final_data[2];
+                        else
+                            newSample = final_data[3];
 
-
-                        //System.Diagnostics.Debug.WriteLine(newSample[0]);
-                        //System.Diagnostics.Debug.WriteLine(DateTimeOffset.Now.ToUnixTimeSeconds());
                         streamer.NewSample(newSample, 0);// Streamer.ConvertUnixEpoch2LSL((Double) DateTimeOffset.Now.ToUnixTimeSeconds()));
-                        counter++;
+
                         }
                     }
                 }
@@ -220,8 +255,6 @@ namespace XsensClient
             public bool ConnectToInlet(CancellationToken token)
             {
                 
-                System.Diagnostics.Debug.WriteLine("a");
-
                 initData();
                 UdpClient = new UdpClient(UdpPort);
 

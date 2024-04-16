@@ -1,52 +1,3 @@
-/*
-
-TimeSource:
-
-TimeSource is an enumeration that specifies the source of timestamps. It can be one of three options: "Mod0," "Mod1," or "Mod2."
-The selected TimeSource influences how timestamps are processed and adjusted within the code.
-For example, when timestamps need to be synchronized or adjusted, the code selects the appropriate TimeSource to determine how the adjustment should be made.
-OffsetMean:
-
-OffsetMean represents the mean latency or time offset applied to timestamps.
-It can be used to account for delays or time variations in the data source.
-The code may use this parameter to adjust the timestamps to ensure they are aligned correctly.
-CanDropSamples:
-
-CanDropSamples is a boolean parameter that indicates whether it is permissible to drop data samples under certain conditions.
-When set to true, the code may handle situations where data samples are delayed or dropped due to network or processing issues.
-If data samples are dropped, the code may apply dejittering and interpolation to maintain data continuity.
-Ipo (Inlet Processing Options):
-
-Ipo is an enumeration that represents post-processing options for stream inlets.
-The available options include "None," "Clocksync," "Dejitter," "Monotonize," "Threadsafe," and "All."
-These options determine how the code processes and adjusts incoming data samples and timestamps. For example, "Clocksync" performs automatic clock synchronization.
-Opo (Outlet Processing Options):
-
-Opo is an enumeration that specifies processing options for stream outlets.
-The available options include "None," "Monotonize," "Dejitter," and "Ets4Dsr," as well as a combination of options ("All").
-These options dictate how the code processes and adjusts outgoing data samples and timestamps before sending them to the outlet.
-DriftCoeff:
-
-DriftCoeff represents the coefficient used to calculate and adjust the drift in timestamps.
-It is particularly useful when synchronizing timestamps from different sources which are dejittered with an assumed interval which drifts in time. 
-The code adjusts the timestamps to minimize drift based on the specified coefficient.
-JitterCoeff:
-JitterCoeff is a coefficient used to account for jitter in timestamps.
-Jitter refers to small, rapid variations in the timing of data samples.
-The code uses this coefficient to apply smoothing and dejittering algorithms to maintain the quality of timestamps.
-
-Overall Code Functionality:
-
-The code continuously receives data samples of type T, which may represent sensor readings or measurements.
-It monitors and adjusts the timestamps associated with these samples based on the selected TimeSource and specified OffsetMean.
-Anomalies in the timestamps, such as non-monotonic timestamps or dropped samples, are detected and logged.
-Depending on the processing options (Ipo and Opo), the code ensures that timestamps are synchronized, monotonized, and free from jitter.
-When samples are dropped or delayed (as permitted by CanDropSamples), the code employs interpolation to maintain data continuity.
-The adjusted and synchronized data, along with timestamps, is then pushed to the LSL outlet.
-In summary, the code ensures that incoming data samples are processed and timestamped correctly, accounting for variations, delays, and anomalies. It uses the provided parameters to fine-tune the processing and synchronization of data, providing high-quality and synchronized data for analysis or transmission through the LSL outlet.
-
-*/
-
 
 using System;
 using System.Text;
@@ -55,6 +6,7 @@ using System.Diagnostics;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using LSL;
+using System.Globalization;
 
 namespace Libfmax
 {
@@ -198,12 +150,11 @@ namespace Libfmax
             public double Cur { get; set; } //current time after it is being processed 
             public double Pre { get; set; } //previous time
             private double interval;
-            public double Interval { get { return interval; } }
-            public double Drift { get; set; }
+            private double drift;
             private double driftCoeff;
-            public double DriftCoeff { get {return driftCoeff;}}
             private double jitterCoeff;
-            public double JitterCoeff { get {return jitterCoeff;} }
+            public double Interval { get { return interval; } }
+            public double Drift { get { return drift; } }
             public bool IsNotMonotonic { get { return Ocur - Opre <= 0; } }
             public bool DroppedSamples { get { return (interval > 0) ? (Ocur - Cur) > Interval * (1 + jitterCoeff) : false; } }
 
@@ -216,6 +167,10 @@ namespace Libfmax
 
             public void Iterate()
             {
+                if (Interval > 0 && driftCoeff > 0 && (Ocur - Opre) > jitterCoeff * Interval) // check if there is a new lsl timestamp 
+                {
+                    drift = (1 - driftCoeff) * drift + (driftCoeff) * (Ocur - Cur);
+                }
 
                 if (Ocur >= Opre) Opre = Ocur;
                 if (Cur >= Pre) Pre = Cur;
@@ -277,7 +232,7 @@ namespace Libfmax
 
             sampleTrackers[(int)TimeSource.Mod0] = new SampleTracker(SRate, Sync.JitterCoeff, Sync.DriftCoeff);
             sampleTrackers[(int)TimeSource.Mod1] = new SampleTracker(SRate, Sync.JitterCoeff);
-            sampleTrackers[(int)TimeSource.Mod2] = new SampleTracker(SRate, Sync.JitterCoeff, Sync.DriftCoeff);
+            sampleTrackers[(int)TimeSource.Mod2] = new SampleTracker(SRate, Sync.JitterCoeff);
 
             // create csv builder
             csv = new StringBuilder();
@@ -286,14 +241,14 @@ namespace Libfmax
             WaitHandle = new AutoResetEvent(false);
         }
 
-        public void InitOutlet()
+        public void InitOutlet(string _source_id = "")
         {
-            StreamInfo info = new StreamInfo(Name, Type, NbChannel, SRate, (channel_format_t)ChFormat);
+            StreamInfo info = new StreamInfo(Name, Type, NbChannel, SRate, (channel_format_t)ChFormat, source_id:_source_id);
 
             XMLElement xmlChannels = info.desc().append_child("channels");
 
             for (int i = 0; i < Channels.Count; i++)
-            {
+            { 
                 var ch = Channels[i];
                 var xmlChannel = xmlChannels.append_child($"Ch{i + 1}");
                 xmlChannel.append_child_value("label", $"{ch.Label}");
@@ -381,7 +336,7 @@ namespace Libfmax
                 csv.AppendLine($"Start time [{DT_FORMAT}]: " + ConvertLSL2DT(tsLocal).ToString(DT_FORMAT));
                 csv.AppendLine("");
 
-                string csvTitle = "Local Time,Type,Interval,Drift";
+                string csvTitle = "Local Time,Type,Interval";
                 for (int i = 0; i < MAX_MOD; i++)
                 {
                     csvTitle += $",Ts{i}";
@@ -409,20 +364,14 @@ namespace Libfmax
                 if (sampleTrackers[(int)TimeSource.Mod1].DroppedSamples)
                     anomalyMsg += ",Device timestamp delayed. Dropped samples?";
 
-
-                // If TimeSource.Mod1 is not monotonic and monotonization or dejittering is required
                 if (sampleTrackers[(int)TimeSource.Mod1].IsNotMonotonic && (reqMonotonize || reqDejitter))
                 {
-                // Increment the current timestamp for TimeSource.Mod1 with the set period interval 
                     sampleTrackers[(int)TimeSource.Mod1].Cur += sampleTrackers[(int)TimeSource.Mod1].Interval;
                     if (Sync.TimeSource == TimeSource.Mod1)
                     {
                         PushIt(sample, sampleIndex);
                     }
                 }
-                // If TimeSource.Mod1 and sample rate is bigger than zero (= periodic signal)
-                // if there are dropped samples, and if there is a request for dejittering 
-                // then interpolate and fill in missing data with the set period interval
                 else if (SRate > 0 && sampleTrackers[(int)TimeSource.Mod1].DroppedSamples && reqDejitter && Sync.CanDropSamples)
                 {
                     var gap = sampleTrackers[(int)TimeSource.Mod1].Ocur - sampleTrackers[(int)TimeSource.Mod1].Cur;
@@ -464,7 +413,6 @@ namespace Libfmax
                     }
                 }
 
-                // If TimeSource.Mod2 is not monotonic and monotonization or dejittering is required
                 if (sampleTrackers[(int)TimeSource.Mod2].IsNotMonotonic && (reqMonotonize || reqDejitter))
                 {
                     sampleTrackers[(int)TimeSource.Mod2].Cur += sampleTrackers[(int)TimeSource.Mod2].Interval;
@@ -473,9 +421,6 @@ namespace Libfmax
                         PushIt(sample, sampleIndex);
                     }
                 }
-                // If TimeSource.Mod2 and sample rate is bigger than zero (= periodic signal)
-                // if there are dropped samples, and if there is a request for dejittering 
-                // then interpolate and fill in missing data with the set period interval                
                 else if (SRate > 0 && sampleTrackers[(int)TimeSource.Mod2].DroppedSamples && reqDejitter && Sync.CanDropSamples)
                 {
                     var gap = sampleTrackers[(int)TimeSource.Mod2].Ocur - sampleTrackers[(int)TimeSource.Mod2].Cur;
@@ -492,6 +437,7 @@ namespace Libfmax
                                 {
                                     interpolatedData[i] = ratio * ((double)((object)sample[i]) - sampleMem[i]) + sampleMem[i];
                                 }
+
                                 PushIt(interpolatedData, sampleIndex);
                             }
                             else
@@ -517,10 +463,6 @@ namespace Libfmax
                     }
                 }
 
-                // If sample rate is bigger than zero (= periodic signal), and if dejitter is required for data which can drop samples
-                // TimeSource.Mod0 based timestamp is interpolated depending on reqUseET4DSA flag. 
-                // If flag is true, gap is based on actual equipment timestamps,
-                // otherwise it is based on local time (= time of arrival of the data)
                 if (SRate > 0 && reqDejitter && Sync.CanDropSamples)
                 {
                     var gap = reqUseET4DSA ? sampleTrackers[(int)TimeSource.Mod2].Cur - sampleTrackers[(int)TimeSource.Mod2].Pre :
@@ -538,6 +480,8 @@ namespace Libfmax
                                 {
                                     interpolatedData[i] = ratio * (Convert.ToDouble((object)sample[i]) - sampleMem[i]) + sampleMem[i];
                                 }
+
+
                                 PushIt(interpolatedData, sampleIndex);
                             }
                             else
@@ -583,23 +527,6 @@ namespace Libfmax
                 sampleTrackers[i].Iterate();
             }
 
-
-            var infoMsg = $"{DateTime.Now.ToString(DT_FORMAT)},{Type},{sampleTrackers[((int)Sync.TimeSource)].Interval * 1000:F2}, {sampleTrackers[((int)Sync.TimeSource)].Drift * 1000:F2}";
-            for (int i = 0; i < MAX_MOD; i++)
-            {
-                infoMsg += $",{ConvertLSL2DT(sampleTrackers[i].Cur + sampleTrackers[i].Drift).ToString(DT_FORMAT)}";
-            }
-            for (int i = 0; i < sample.Length; i++)
-            {
-                var format = (Channels[i].Precision >= 0) ? $"F{Channels[i].Precision}" : "";
-                var formattedData = "{" + $"0:F{Channels[i].Precision}" + "}";
-                infoMsg += "," + String.Format(formattedData, sample[i]);
-            }
-
-            csv.AppendLine(infoMsg);
-            InfoMessage(new Info(infoMsg, Info.Mode.Data));
-            
-
             if (typeof(T) != typeof(string) && SRate > 0 && reqDejitter && Sync.CanDropSamples) // if data is numeric take a copy of sample which could be used for interpolation
             {
                 Array.Copy(sample, sampleMem, sample.Length);
@@ -611,30 +538,38 @@ namespace Libfmax
 
         public void PushIt<T>(T[] sample, int index)
         {
-            if (sampleTrackers[((int)Sync.TimeSource)].Interval > 0 
-                && sampleTrackers[((int)Sync.TimeSource)].DriftCoeff > 0 
-                && (sampleTrackers[(int)TimeSource.Mod0].Ocur - sampleTrackers[(int)TimeSource.Mod0].Opre) 
-                    > sampleTrackers[((int)Sync.TimeSource)].JitterCoeff * sampleTrackers[((int)Sync.TimeSource)].Interval) // check if there is a new lsl timestamp 
-            {
-                sampleTrackers[((int)Sync.TimeSource)].Drift 
-                    = (1 - sampleTrackers[((int)Sync.TimeSource)].DriftCoeff) * sampleTrackers[((int)Sync.TimeSource)].Drift 
-                        + sampleTrackers[((int)Sync.TimeSource)].DriftCoeff * (sampleTrackers[(int)TimeSource.Mod0].Ocur - sampleTrackers[((int)Sync.TimeSource)].Cur);
-            }      
-
             timestamps[index % chunkSize] = sampleTrackers[((int)Sync.TimeSource)].Cur + sampleTrackers[((int)Sync.TimeSource)].Drift;
-            
-            // 👇 Uncomment to print drift value:
-            Console.WriteLine($"{sampleTrackers[((int)Sync.TimeSource)].Drift*1000}ms");
-            
+
             for (int i = 0; i < sample.Length; i++)
             {
-                samples[index % chunkSize, i] = ((object)sample[i]).ToString();
+                samples[index % chunkSize, i] = ((object)sample[i]).ToString().Replace(',', '.');
+                //samples[index % chunkSize, i].Replace(',', '.');
+                //System.Diagnostics.Debug.WriteLine(samples[index % chunkSize, i]);
             }
 
             if (index % chunkSize == chunkSize - 1)
             {
                 lslOutlet?.push_chunk(samples, timestamps);
+                //System.Diagnostics.Debug.WriteLine(samples);
             }
+
+            var infoMsg = $"{DateTime.Now.ToString(DT_FORMAT)},{Type},{sampleTrackers[(int)TimeSource.Mod0].Interval * 1000:F2}, {sampleTrackers[(int)TimeSource.Mod0].Drift * 1000:F2}";
+            for (int i = 0; i < MAX_MOD; i++)
+            {
+                infoMsg += $",{ConvertLSL2DT(sampleTrackers[i].Cur + sampleTrackers[i].Drift).ToString(DT_FORMAT)}";
+            }
+            for (int i = 0; i < sample.Length; i++)
+            {
+                var format = (Channels[i].Precision >= 0) ? $"F{Channels[i].Precision}" : "";
+                var formattedData = "{" + $"0:F{Channels[i].Precision}" + "}";
+                infoMsg += "," + String.Format(formattedData, sample[i]);
+                //var formattedData = String.Format(CultureInfo.InvariantCulture, "{0:" + format + "}", sample[i]);
+                //infoMsg += "," + formattedData;
+                //System.Diagnostics.Debug.WriteLine(infoMsg);
+            }
+
+            csv.AppendLine(infoMsg);
+            InfoMessage(new Info(infoMsg, Info.Mode.Data));
 
         }
 
@@ -671,7 +606,7 @@ namespace Libfmax
             var uptime = ((double)ticks) / Stopwatch.Frequency;
             var uptimeSpan = TimeSpan.FromSeconds(uptime);
             var epochTimeNow = DateTime.UtcNow - DT1970;
-            return uptimeSpan.TotalSeconds - epochTimeNow.TotalSeconds + ts;
-        }
+            return  uptimeSpan.TotalSeconds - epochTimeNow.TotalSeconds + ts;
+        }        
     }
 }
