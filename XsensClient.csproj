@@ -1,16 +1,25 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
-		<TargetFramework>net5.0-windows</TargetFramework>
+		<TargetFramework>net6.0-windows</TargetFramework>
 		<RootNamespace>XsensClient</RootNamespace>
 		<UseWindowsForms>true</UseWindowsForms>
+	</PropertyGroup>
+
+	<PropertyGroup>
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
 		<StartupObject>XsensClient.Program</StartupObject>
 	</PropertyGroup>
+
 	<ItemGroup>
-		<ProjectReference Include="libs\libfmax-Csharp\libfmax-Csharp.csproj" />	
+		<None Include="lsl.dll" CopyToOutputDirectory="Always" />
+		<None Include="config.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('config.json')" />
 	</ItemGroup>
+
 	<ItemGroup>
-		<PackageReference Include="System.Text.Json" Version="6.0.5" />
+		<PackageReference Include="SimpleUdp" Version="2.0.2" />
+		<PackageReference Include="System.Text.Json" Version="9.0.6" />
 	</ItemGroup>
+
 </Project>
